@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sokoni</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230e5a4a%22/%3E%3Cpath d=%22M18 14H25L22 26H12Z%22 fill=%22%23ffffff%22/%3E%3Cpath d=%22M12 26H22A5 5 0 0 1 12 26Z%22 fill=%22%23ffffff%22/%3E%3Cpath d=%22M25 14H32L32 26H22Z%22 fill=%22%23e8791c%22/%3E%3Cpath d=%22M22 26H32A5 5 0 0 1 22 26Z%22 fill=%22%23e8791c%22/%3E%3Cpath d=%22M32 14H39L42 26H32Z%22 fill=%22%23ffffff%22/%3E%3Cpath d=%22M32 26H42A5 5 0 0 1 32 26Z%22 fill=%22%23ffffff%22/%3E%3Cpath d=%22M39 14H46L52 26H42Z%22 fill=%22%23e8791c%22/%3E%3Cpath d=%22M42 26H52A5 5 0 0 1 42 26Z%22 fill=%22%23e8791c%22/%3E%3Cpath d=%22M17 32V50M47 32V50%22 stroke=%22%23ffffff%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3Crect x=%2214%22 y=%2243%22 width=%2236%22 height=%226%22 rx=%222%22 fill=%22%23ffffff%22/%3E%3Ccircle cx=%2225%22 cy=%2238%22 r=%224.2%22 fill=%22%23e8791c%22/%3E%3Ccircle cx=%2235%22 cy=%2238%22 r=%224.2%22 fill=%22%23ffffff%22/%3E%3Ccircle cx=%2243%22 cy=%2239%22 r=%223.2%22 fill=%22%23e8791c%22/%3E%3C/svg%3E">
+<meta name="description" content="Nunua na uuze karibu nawe. Buy and sell near you.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root{
+  --bg:#f6f4ef; --surface:#ffffff; --fg:#1b2420; --muted:#5d6a63; --line:#dcd8cc;
+  --brand:#0e5a4a; --brand-fg:#ffffff; --accent:#e8791c; --accent-soft:#fdebd8; --err:#b3261e;
+  --font-display:"Space Grotesk",system-ui,sans-serif; --font-body:"Inter",system-ui,sans-serif;
+  --t1:#d9ece6; --t2:#fbe3cf; --t3:#e3e1f4; --t4:#f6e0e4; --t5:#dfe9d2; --t6:#d6e6f2;
+  --ti1:#0e5a4a; --ti2:#a84f0a; --ti3:#4a46a0; --ti4:#a3344c; --ti5:#456a1f; --ti6:#1f5f8f;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#121815; --surface:#1b2420; --fg:#eef1ee; --muted:#9aa8a0; --line:#2e3a34;
+  --brand:#4cc2a3; --brand-fg:#0b1511; --accent:#f09441; --accent-soft:#3a2a18; --err:#f28b82;
+  --t1:#16342d; --t2:#3a2a18; --t3:#25243f; --t4:#3a2229; --t5:#25301a; --t6:#16303f;
+  --ti1:#7fdcc3; --ti2:#f5b377; --ti3:#aeaaf2; --ti4:#f2a0b2; --ti5:#b4d78a; --ti6:#8cc4ee; color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.45;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.bar{display:flex;align-items:center;gap:10px;padding-block:10px}
+.logo{font-family:var(--font-display);font-weight:700;font-size:1.35rem;letter-spacing:-.02em;color:var(--brand);margin-right:auto}
+.logo{display:flex;align-items:center;gap:8px}
+.logo svg{width:32px;height:32px;flex:none}
+.logo .word span{color:var(--accent)}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 12px;cursor:pointer;min-height:40px;display:inline-block;text-decoration:none}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#1b1208;font-weight:600}
+.btn.brand{background:var(--brand);border-color:var(--brand);color:var(--brand-fg);font-weight:600}
+.btn[disabled]{opacity:.6;cursor:default}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.chip:focus-visible,.card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.filters{display:grid;grid-template-columns:1fr auto auto;gap:8px;padding-bottom:10px}
+.filters input,.filters select,.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:9px 10px;min-height:40px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 13px;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-fg)}
+main{padding-block:16px 40px}
+.meta{color:var(--muted);font-size:.85rem;margin-bottom:12px}
+.note{background:var(--accent-soft);border-radius:8px;padding:9px 12px;font-size:.85rem;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;text-align:left;padding:0}
+.tile{height:120px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.tile svg{width:44px;height:44px}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.cbody{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.cbody h3{font-family:var(--font-display);font-size:1rem;margin:0;font-weight:600;overflow-wrap:anywhere}
+.price{font-family:var(--font-display);font-weight:700;color:var(--brand);font-variant-numeric:tabular-nums}
+.sub{color:var(--muted);font-size:.8rem}
+.badge{display:inline-block;font-size:.7rem;border-radius:4px;padding:1px 6px;background:var(--accent-soft);color:var(--accent);margin-left:6px;vertical-align:middle}
+.empty{text-align:center;color:var(--muted);padding:48px 12px}
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);width:100%;max-width:560px;max-height:92%;overflow:auto;border-radius:16px 16px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+.sheet h2{font-family:var(--font-display);margin:0 0 4px;font-size:1.25rem;overflow-wrap:anywhere}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.row>*{flex:1 1 140px;text-align:center}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.field label{font-size:.85rem;font-weight:600}
+.field .err{color:var(--err);font-size:.8rem;min-height:1em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.close{float:right}
+.phone{font-variant-numeric:tabular-nums;font-weight:600}
+.big{width:100%;border-radius:10px;max-height:320px;object-fit:cover;margin-bottom:12px;display:block}
+.preview{max-width:100%;max-height:140px;border-radius:8px;margin-top:6px}
+.minebar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-bottom:14px;font-size:.9rem}
+#auth{max-width:9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:8px;z-index:30;font-size:.9rem}
+@media (max-width:420px){.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="bar">
+      <div class="logo"><svg aria-hidden="true" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0e5a4a"/><path d="M18 14H25L22 26H12Z" fill="#ffffff"/><path d="M12 26H22A5 5 0 0 1 12 26Z" fill="#ffffff"/><path d="M25 14H32L32 26H22Z" fill="#e8791c"/><path d="M22 26H32A5 5 0 0 1 22 26Z" fill="#e8791c"/><path d="M32 14H39L42 26H32Z" fill="#ffffff"/><path d="M32 26H42A5 5 0 0 1 32 26Z" fill="#ffffff"/><path d="M39 14H46L52 26H42Z" fill="#e8791c"/><path d="M42 26H52A5 5 0 0 1 42 26Z" fill="#e8791c"/><path d="M17 32V50M47 32V50" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/><rect x="14" y="43" width="36" height="6" rx="2" fill="#ffffff"/><circle cx="25" cy="38" r="4.2" fill="#e8791c"/><circle cx="35" cy="38" r="4.2" fill="#ffffff"/><circle cx="43" cy="39" r="3.2" fill="#e8791c"/></svg><span class="word">Soko<span>ni</span></span></div>
+      <button class="btn" id="lang" type="button" aria-label="Language">SW | EN</button>
+      <button class="btn" id="auth" type="button" hidden></button>
+      <button class="btn primary" id="post" type="button"></button>
+    </div>
+    <div class="filters">
+      <input id="q" type="search" autocomplete="off">
+      <select id="region" aria-label="Region"></select>
+      <select id="sort" aria-label="Sort"></select>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="note" id="note" hidden></div>
+  <div class="minebar" id="minebar" hidden></div>
+  <div class="meta" id="count"></div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden></div>
+</main>
+<div id="layer"></div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
